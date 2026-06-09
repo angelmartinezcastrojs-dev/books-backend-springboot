@@ -13,8 +13,9 @@ public interface BookRepository extends JpaRepository<Book, Long> {
     // Spring Boot genera el SQL automáticamente basándose en este nombre:
     List<Book> findByTitleContainingIgnoreCase(String title);
 
-    List<Book> findByAutorContainingIgnoreCase(String autor);
+    // 2. Buscar solo por nombre de autor (El nuevo que agregamos)
+    List<Book> findByAuthorsNameContainingIgnoreCase(String authorName);
 
-    // Busca libros donde el título coincida Y el autor también coincida
-    List<Book> findByTitleContainingIgnoreCaseAndAutorContainingIgnoreCase(String title, String autor);
+    // 3. Buscar por Título Y por Nombre de Autor (La versión corregida combinada)
+    List<Book> findByTitleContainingIgnoreCaseAndAuthorsNameContainingIgnoreCase(String title, String authorName);
 }

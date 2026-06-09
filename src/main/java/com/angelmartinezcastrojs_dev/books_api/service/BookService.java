@@ -16,7 +16,7 @@ public class BookService {
     public List<Book> searchWithFilters(String title, String autor) {
         // Caso 1: Enviaron ambos filtros
         if (title != null && autor != null) {
-            return bookRepository.findByTitleContainingIgnoreCaseAndAutorContainingIgnoreCase(title, autor);
+            return bookRepository.findByTitleContainingIgnoreCaseAndAuthorsNameContainingIgnoreCase(title, autor);
         }
         // Caso 2: Solo enviaron el título
         if (title != null) {
@@ -24,7 +24,7 @@ public class BookService {
         }
         // Caso 3: Solo enviaron el autor
         if (autor != null) {
-            return bookRepository.findByAutorContainingIgnoreCase(autor);
+            return bookRepository.findByAuthorsNameContainingIgnoreCase(autor);
         }
         // Caso 4: No enviaron nada, regresamos lista vacía o podrías regresar todo
         return List.of();
@@ -35,6 +35,6 @@ public class BookService {
             return List.of();
         }
 
-        return bookRepository.findByAutorContainingIgnoreCase(autor);
+        return bookRepository.findByAuthorsNameContainingIgnoreCase(autor);
     }
 }

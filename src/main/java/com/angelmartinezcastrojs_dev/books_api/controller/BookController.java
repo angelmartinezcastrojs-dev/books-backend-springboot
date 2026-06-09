@@ -39,8 +39,8 @@ public class BookController {
             @RequestParam(required = false) String title,
             @RequestParam(required = false) String autor) {
 
-        List<Book> resultado = bookService.searchWithFilters(title, autor);
-        return ResponseEntity.ok(resultado);
+        List<Book> results = bookService.searchWithFilters(title, autor);
+        return ResponseEntity.ok(results);
     }
 
     // 3. crear un nuevo libro
@@ -53,11 +53,17 @@ public class BookController {
     @PutMapping("/{id}")
     public ResponseEntity<Book> updateBook(@PathVariable Long id, @RequestBody Book bookDetails) {
         return bookRepository.findById(id)
-                .map(book -> {
-                    book.setTitle(bookDetails.getTitle());
-                    book.setAutor(bookDetails.getAutor());
-                    book.setPages(bookDetails.getPages());
-                    Book updatedBook = bookRepository.save(book);
+                .map(bookFounded -> {
+                    bookFounded.setTitle(bookDetails.getTitle());
+                    bookFounded.setPages(bookDetails.getPages());
+
+                    bookFounded.setCategory(bookDetails.getCategory());
+
+                    if (bookDetails.getAuthors() != null) {
+                        bookFounded.setAuthors(bookDetails.getAuthors());
+                    }
+
+                    Book updatedBook = bookRepository.save(bookFounded);
                     return ResponseEntity.ok().body(updatedBook);
                 }).orElse(ResponseEntity.notFound().build());
     }
